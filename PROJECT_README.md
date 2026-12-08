@@ -5,7 +5,7 @@ StuduMart is a comprehensive MERN stack application designed for college communi
 ## Key Features
 
 1.  **Super Admin Dashboard**: Complete control over the system. Manage branches, clubs, admins, and users.
-    *   **Default Credentials**: `tanishqtiwari2020@gmail.com` / `superadmin123`
+    *   **Credentials**: set `SUPER_ADMIN_EMAIL` and `SUPER_ADMIN_PASSWORD` in `server/.env` before seeding (no defaults)
     *   **Access**: `/auth/superadmin` (only visible to Super Admins)
 
 2.  **Role Hierarchy**:
@@ -70,9 +70,9 @@ EMAIL_PASS=your_app_password
 RAZORPAY_KEY_ID=your_razorpay_key_id
 RAZORPAY_KEY_SECRET=your_razorpay_key_secret
 
-# Super Admin Creds (Optional overrides, otherwise hardcoded defaults used)
-SUPER_ADMIN_EMAIL=tanishqtiwari2020@gmail.com
-SUPER_ADMIN_PASSWORD=StuduMart@SuperAdmin2024
+# Super Admin Creds (required for seeding)
+SUPER_ADMIN_EMAIL=your_admin_email
+SUPER_ADMIN_PASSWORD=choose_a_strong_password
 ```
 
 ### 4. Database Seeding

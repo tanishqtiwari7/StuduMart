@@ -83,12 +83,17 @@ const defaultBranches = [
   },
 ];
 
-// Super Admin Configuration
+// Super Admin Configuration (credentials must come from environment variables)
+if (!process.env.SUPER_ADMIN_EMAIL || !process.env.SUPER_ADMIN_PASSWORD) {
+  console.error("Set SUPER_ADMIN_EMAIL and SUPER_ADMIN_PASSWORD in server/.env before seeding.");
+  process.exit(1);
+}
+
 const SUPER_ADMIN = {
   name: "Super Admin",
-  email: process.env.SUPER_ADMIN_EMAIL || "tanishqtiwari2020@gmail.com",
+  email: process.env.SUPER_ADMIN_EMAIL,
   phone: "0000000000",
-  password: process.env.SUPER_ADMIN_PASSWORD || "superadmin123",
+  password: process.env.SUPER_ADMIN_PASSWORD,
   role: "superadmin",
   isAdmin: true,
   isEmailVerified: true,
@@ -119,7 +124,6 @@ const initializeSuperAdmin = async () => {
 
     console.log("🔐 Super Admin Created:".green.bold);
     console.log("   Email:".cyan, SUPER_ADMIN.email);
-    console.log("   Password:".cyan, SUPER_ADMIN.password);
     console.log("   ⚠️  Please change the password after first login!".yellow);
 
     return superAdmin;

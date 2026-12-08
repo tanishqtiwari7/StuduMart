@@ -4,6 +4,8 @@ const { Server } = require("socket.io");
 require("dotenv").config();
 const path = require("path");
 const colors = require("colors");
+const helmet = require("helmet");
+const rateLimit = require("express-rate-limit");
 const connectDB = require("./config/dbConfig");
 const errorHandler = require("./middleware/errorHandler");
 
@@ -13,7 +15,7 @@ const server = http.createServer(app);
 
 const io = new Server(server, {
   cors: {
-    origin: "*",
+    origin: process.env.CLIENT_URL || "http://localhost:5173",
     methods: ["GET", "POST"],
   },
 });
@@ -37,6 +39,11 @@ io.on("connection", (socket) => {
 
 // DB Connection
 connectDB();
+
+// Security headers + brute-force protection on auth endpoints
+app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
+const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 100, standardHeaders: true, legacyHeaders: false });
+app.use("/api/auth", authLimiter);
 
 // Body Parser
 app.use(express.json());
